@@ -15,7 +15,7 @@ environment:
   flutter: ">=3.35.0"
 
 dependencies:
-  bd_geo_info: ^1.0.1
+  bd_geo_info: ^1.0.2
   flutter:
     sdk: flutter
 
