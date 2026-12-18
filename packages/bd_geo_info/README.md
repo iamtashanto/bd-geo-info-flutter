@@ -1,6 +1,6 @@
 # BD Geo Info for Dart and Flutter
 
-Look up Bangladesh administrative areas, post offices, and landmarks in Bangla and English. The library works offline on Dart VM and web, including Flutter. It ships its own snapshot of the data from [bd-geo-info 5.3.1 for npm](https://www.npmjs.com/package/bd-geo-info/v/5.3.1).
+Look up Bangladesh administrative areas, post offices, and landmarks in Bangla and English. The library works offline on Dart VM and web, including Flutter. It ships its own snapshot of the data from [bd-geo-info 5.3.2 for npm](https://www.npmjs.com/package/bd-geo-info/v/5.3.2).
 
 ```sh
 dart pub add bd_geo_info
@@ -43,7 +43,9 @@ The npm list and select functions map to typed Dart getters and `area.label()`. 
 
 ## Data and attribution
 
-The embedded snapshot contains 8 divisions, 64 districts, 610 upazila records, 4,540 unions, 1,324 postal offices, and 47,813 named places. IDs are the original npm dataset keys. Numbers for administrative entries refer to this snapshot. Postal office labels are supplied in their source language.
+See the [December 2026 data audit](https://github.com/iamtashanto/bd-geo-info/blob/main/audit/2026-12-18.md) for sources, corrections and known coverage gaps.
+
+The embedded snapshot contains 8 divisions, 64 districts, 610 subdistrict records, including 500 official upazilas, 4,568 unions, 1,355 postal offices, and 49,831 named places. IDs are the original npm dataset keys. Numbers for administrative entries refer to this snapshot. Postal office labels are supplied in their source language.
 
 Place names and positions include [GeoNames](https://www.geonames.org/) data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and curated additions from the npm project. Credit GeoNames when displaying the places. Some Bangla place names are transliterated and may differ from local spellings. The package code uses the MIT license.
 

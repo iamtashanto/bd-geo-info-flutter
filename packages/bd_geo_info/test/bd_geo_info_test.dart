@@ -11,8 +11,8 @@ void main() {
     expect(getDivisions(), hasLength(8));
     expect(districts, hasLength(64));
     expect(upazilas, hasLength(610));
-    expect(upazilas.expand((entry) => entry.unions), hasLength(4540));
-    expect(getPostCodes(), hasLength(1324));
+    expect(upazilas.expand((entry) => entry.unions), hasLength(4568));
+    expect(getPostCodes(), hasLength(1355));
     for (final entry in tree.divisions) {
       for (final child in entry.districts) {
         expect(child.district.divisionId, entry.division.id);
@@ -43,7 +43,7 @@ void main() {
     expect(getPostCodes(divisionId: '1', district: '47'), isEmpty);
     expect(
       getPostCodes().map((office) => office.postCode).toSet().length,
-      1324,
+      1355,
     );
   });
 

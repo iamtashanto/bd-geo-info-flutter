@@ -1,6 +1,6 @@
 name: bd_geo_info_flutter
 description: Flutter address forms, cascading selectors, and location search for the offline bd_geo_info Bangladesh geography dataset.
-version: 1.0.0
+version: 1.0.1
 homepage: https://bdgeoinfo.tashanto.com/
 repository: https://github.com/iamtashanto/bd-geo-info-flutter/tree/main/packages/bd_geo_info_flutter
 issue_tracker: https://github.com/iamtashanto/bd-geo-info-flutter/issues
@@ -15,7 +15,7 @@ environment:
   flutter: ">=3.35.0"
 
 dependencies:
-  bd_geo_info: ^1.0.0
+  bd_geo_info: ^1.0.1
   flutter:
     sdk: flutter
 

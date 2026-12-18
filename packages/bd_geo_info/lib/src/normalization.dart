@@ -2,6 +2,8 @@ import 'package:unorm_dart/unorm_dart.dart' as unicode;
 
 const _aliases = {
   'barishal': 'barisal',
+  'bhully': 'bhulli',
+  'ভুল্লী': 'ভূল্লী',
   'chittagong': 'chattagram',
   'chattogram': 'chattagram',
   'comilla': 'cumilla',

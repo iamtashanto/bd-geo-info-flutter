@@ -1,3 +1,8 @@
+## 1.0.1
+
+- Sync the December 2026 audited dataset with bd-geo-info 5.3.2.
+- Update gazetted union assignments, postcodes, and named places.
+
 ## 1.0.0
 
 - Add cascading Bangladesh address selectors and postal office picker.
