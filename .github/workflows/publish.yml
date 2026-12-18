@@ -1,0 +1,51 @@
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - 'bd_geo_info-v[0-9]+.[0-9]+.[0-9]+'
+      - 'bd_geo_info_flutter-v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check tag against pubspec version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          package="${RELEASE_TAG%-v*}"
+          pubspec=pubspec.yaml
+          if [[ "$package" == bd_geo_info_flutter ]]; then
+            pubspec=packages/bd_geo_info_flutter/pubspec.yaml
+          fi
+          version=$(awk '/^version: / {print $2}' "$pubspec")
+          test "$RELEASE_TAG" = "$package-v$version"
+
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish-dart:
+    if: startsWith(github.ref_name, 'bd_geo_info-v')
+    needs: [version, checks]
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      use-flutter: false
+
+  publish-flutter:
+    if: startsWith(github.ref_name, 'bd_geo_info_flutter-v')
+    needs: [version, checks]
+    permissions:
+      contents: read
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      working-directory: packages/bd_geo_info_flutter
+      use-flutter: true
