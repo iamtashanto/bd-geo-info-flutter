@@ -2,7 +2,7 @@ name: bd_geo_info
 description: Offline Bangladesh geography and address data in Bangla and English, with postal codes, search, places, and address validation.
 version: 1.0.0
 homepage: https://bdgeoinfo.tashanto.com/
-repository: https://github.com/iamtashanto/bd-geo-info-flutter
+repository: https://github.com/iamtashanto/bd-geo-info-flutter/tree/main/packages/bd_geo_info
 issue_tracker: https://github.com/iamtashanto/bd-geo-info-flutter/issues
 topics:
   - bangladesh

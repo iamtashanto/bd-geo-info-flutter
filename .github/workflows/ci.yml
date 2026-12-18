@@ -16,6 +16,9 @@ jobs:
     strategy:
       matrix:
         sdk: ['3.8.0', stable]
+    defaults:
+      run:
+        working-directory: packages/bd_geo_info
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
@@ -50,7 +53,7 @@ jobs:
           cat > pubspec_overrides.yaml <<'OVERRIDES'
           dependency_overrides:
             bd_geo_info:
-              path: ../..
+              path: ../bd_geo_info
           OVERRIDES
           flutter pub get
       - if: matrix.sdk == 'latest'

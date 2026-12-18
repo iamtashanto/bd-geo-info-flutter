@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path, help='Path to the npm src/data directory')
     args = parser.parse_args()
-    target = Path(__file__).resolve().parents[1] / 'lib/src/data'
+    target = Path(__file__).resolve().parents[1] / 'packages/bd_geo_info/lib/src/data'
 
     for name, filename in DATASETS.items():
         data = json.loads((args.source / filename).read_text(encoding='utf-8'))

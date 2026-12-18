@@ -49,6 +49,6 @@ Place names and positions include [GeoNames](https://www.geonames.org/) data und
 
 ## Development
 
-Run `dart pub get`, `dart analyze`, and `dart test` from the root. In `packages/bd_geo_info_flutter`, run `flutter pub get`, `flutter analyze`, and `flutter test`. To test the widgets against local Dart changes, create a `pubspec_overrides.yaml` beside the Flutter pubspec with `dependency_overrides: {bd_geo_info: {path: ../..}}`.
+Run `dart pub get`, `dart analyze`, and `dart test` from `packages/bd_geo_info`. In `packages/bd_geo_info_flutter`, run `flutter pub get`, `flutter analyze`, and `flutter test`. To test the widgets against local Dart changes, create a `pubspec_overrides.yaml` beside the Flutter pubspec with `dependency_overrides: {bd_geo_info: {path: ../bd_geo_info}}`.
 
 To refresh the embedded snapshot, pass the npm project's `src/data` folder to `python3 tool/import_npm_data.py`, then review the generated differences and re-run both packages' tests.

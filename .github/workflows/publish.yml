@@ -19,10 +19,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           package="${RELEASE_TAG%-v*}"
-          pubspec=pubspec.yaml
-          if [[ "$package" == bd_geo_info_flutter ]]; then
-            pubspec=packages/bd_geo_info_flutter/pubspec.yaml
-          fi
+          pubspec="packages/$package/pubspec.yaml"
           version=$(awk '/^version: / {print $2}' "$pubspec")
           test "$RELEASE_TAG" = "$package-v$version"
 
@@ -37,6 +34,7 @@ jobs:
       id-token: write
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
     with:
+      working-directory: packages/bd_geo_info
       use-flutter: false
 
   publish-flutter:
